@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Turma do Saber — Atividades Educacionais</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --lilac:     #C084FC;
+      --lilac-dark:#9333EA;
+      --pink:      #F472B6;
+      --pink-dark: #EC4899;
+      --rose:      #FB7185;
+      --lavender:  #EDE9FE;
+      --soft-pink: #FDF2F8;
+      --dark:      #3B1A5A;
+      --mid:       #6B21A8;
+      --text:      #4B2068;
+      --card-radius: 22px;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--soft-pink);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    nav {
+      background: linear-gradient(90deg, var(--dark), var(--mid));
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(100,0,180,0.25);
+    }
+
+    .logo {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo span { color: var(--pink); }
+
+    nav ul { list-style:none; display:flex; gap:28px; }
+    nav ul li a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover { color: var(--pink); }
+
+    .nav-btn {
+      background: linear-gradient(135deg, var(--pink), var(--rose));
+      color: #fff !important;
+      padding: 8px 22px;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      box-shadow: 0 4px 14px rgba(244,114,182,0.4);
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, #5B1A8A 60%, #9333EA 100%);
+      padding: 100px 40px 70px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; top:-100px; left:-100px;
+      width:400px; height:400px; background:var(--pink);
+      border-radius:50%; opacity:0.08;
+    }
+    .hero::after {
+      content:''; position:absolute; bottom:-120px; right:-80px;
+      width:450px; height:450px; background:var(--lilac);
+      border-radius:50%; opacity:0.1;
+    }
+
+    .hero-badge {
+      display:inline-block;
+      background: linear-gradient(135deg, var(--pink), var(--lilac));
+      color:#fff; font-weight:700; font-size:0.82rem;
+      padding:6px 20px; border-radius:50px; margin-bottom:22px;
+      letter-spacing:1px; text-transform:uppercase;
+    }
+
+    .hero h1 {
+      font-family:'Baloo 2', cursive;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight:800; color:#fff; line-height:1.15; margin-bottom:20px;
+    }
+    .hero h1 em { color:var(--pink); font-style:normal; }
+
+    .hero p {
+      color:rgba(255,255,255,0.8); font-size:1.1rem;
+      max-width:600px; margin:0 auto 36px; line-height:1.7;
+    }
+
+    .hero-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--rose));
+      color:#fff; font-family:'Baloo 2', cursive; font-size:1rem;
+      font-weight:700; padding:14px 34px; border-radius:50px;
+      text-decoration:none; border:none; cursor:pointer;
+      transition:transform 0.2s, box-shadow 0.2s;
+      box-shadow:0 6px 20px rgba(244,114,182,0.45);
+      display:inline-block;
+    }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(244,114,182,0.55); }
+
+    .btn-secondary {
+      background:transparent; color:#fff;
+      font-family:'Baloo 2', cursive; font-size:1rem; font-weight:600;
+      padding:14px 34px; border-radius:50px; text-decoration:none;
+      border:2px solid rgba(255,255,255,0.35); cursor:pointer;
+      transition:all 0.2s; display:inline-block;
+    }
+    .btn-secondary:hover { border-color:var(--pink); background:rgba(244,114,182,0.12); }
+
+    .hero-stats {
+      display:flex; justify-content:center; gap:50px;
+      margin-top:60px; flex-wrap:wrap;
+    }
+    .stat { text-align:center; }
+    .stat-number { font-family:'Baloo 2',cursive; font-size:2rem; font-weight:800; color:var(--pink); }
+    .stat-label  { color:rgba(255,255,255,0.55); font-size:0.85rem; margin-top:4px; }
+
+    /* ABOUT */
+    .about { background:#fff; padding:80px 40px; }
+
+    .about-inner {
+      display:flex; align-items:center; gap:60px;
+      max-width:960px; margin:0 auto; flex-wrap:wrap;
+    }
+
+    .about-photo-wrap { position:relative; flex-shrink:0; }
+
+    .about-photo {
+      width:280px; height:330px;
+      object-fit:cover; object-position:center top;
+      border-radius:30px 30px 120px 30px;
+      box-shadow:0 20px 50px rgba(147,51,234,0.25);
+      display:block;
+    }
+
+    .about-badge-float {
+      position:absolute; bottom:-18px; right:-18px;
+      background:linear-gradient(135deg, var(--pink), var(--lilac));
+      color:#fff; font-family:'Baloo 2', cursive;
+      font-weight:700; font-size:0.88rem;
+      padding:10px 18px; border-radius:50px;
+      box-shadow:0 6px 20px rgba(244,114,182,0.4);
+      white-space:nowrap;
+    }
+
+    .about-text { flex:1; min-width:260px; }
+    .about-text h2 {
+      font-family:'Baloo 2', cursive; font-size:2rem;
+      font-weight:800; color:var(--dark); margin-bottom:6px;
+    }
+    .about-text h2 span { color:var(--pink-dark); }
+
+    .about-subtitle { color:var(--lilac-dark); font-weight:700; font-size:0.95rem; margin-bottom:18px; }
+
+    .about-text p { color:#666; line-height:1.8; font-size:0.97rem; margin-bottom:14px; }
+
+    .about-chips { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+    .chip {
+      background:var(--lavender); color:var(--mid);
+      font-size:0.85rem; font-weight:700;
+      padding:6px 16px; border-radius:50px;
+    }
+
+    /* SECTIONS */
+    .sec { padding:80px 40px; }
+
+    .section-title {
+      font-family:'Baloo 2', cursive;
+      font-size:clamp(1.8rem,3vw,2.5rem);
+      font-weight:800; text-align:center;
+      margin-bottom:12px; color:var(--dark);
+    }
+    .section-sub {
+      text-align:center; color:#888; font-size:1rem;
+      margin-bottom:50px; max-width:550px;
+      margin-left:auto; margin-right:auto; line-height:1.7;
+    }
+
+    /* CATS */
+    .cats-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+      gap:22px; max-width:1100px; margin:0 auto;
+    }
+
+    .cat-card {
+      border-radius:var(--card-radius); padding:30px 22px;
+      text-align:center; cursor:pointer;
+      transition:transform 0.25s, box-shadow 0.25s;
+      position:relative; overflow:hidden;
+    }
+    .cat-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(100,0,180,0.18); }
+
+    .cat-card.c1 { background:linear-gradient(135deg,#C084FC,#9333EA); }
+    .cat-card.c2 { background:linear-gradient(135deg,#F472B6,#EC4899); }
+    .cat-card.c3 { background:linear-gradient(135deg,#A78BFA,#7C3AED); }
+    .cat-card.c4 { background:linear-gradient(135deg,#FB7185,#E11D48); }
+    .cat-card.c5 { background:linear-gradient(135deg,#E879F9,#A21CAF); }
+    .cat-card.c6 { background:linear-gradient(135deg,#F9A8D4,#EC4899); }
+
+    .cat-emoji { font-size:2.8rem; margin-bottom:12px; }
+    .cat-card h3 { font-family:'Baloo 2',cursive; font-size:1.1rem; font-weight:700; color:#fff; margin-bottom:6px; }
+    .cat-card p  { color:rgba(255,255,255,0.85); font-size:0.86rem; }
+    .cat-badge {
+      position:absolute; top:12px; right:12px;
+      background:rgba(255,255,255,0.25); color:#fff;
+      font-size:0.72rem; font-weight:700;
+      padding:3px 10px; border-radius:50px;
+    }
+
+    /* ATIVIDADES */
+    .tabs { display:flex; justify-content:center; gap:12px; margin-bottom:40px; flex-wrap:wrap; }
+    .tab-btn {
+      background:#fff; border:2px solid #e0d0f0;
+      color:#888; font-family:'Nunito',sans-serif;
+      font-weight:700; font-size:0.9rem;
+      padding:10px 24px; border-radius:50px; cursor:pointer; transition:all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background:linear-gradient(135deg,var(--lilac-dark),var(--pink-dark));
+      border-color:transparent; color:#fff;
+    }
+
+    .atividades-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+      gap:24px; max-width:1100px; margin:0 auto;
+    }
+
+    .ativ-card {
+      background:#fff; border-radius:var(--card-radius); overflow:hidden;
+      box-shadow:0 4px 20px rgba(100,0,180,0.08);
+      transition:transform 0.25s, box-shadow 0.25s;
+      display:none;
+    }
+    .ativ-card.show { display:block; animation:fadeIn 0.4s ease; }
+
+    @keyframes fadeIn { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
+
+    .ativ-card:hover { transform:translateY(-5px); box-shadow:0 14px 36px rgba(100,0,180,0.14); }
+
+    .ativ-thumb {
+      height:130px; display:flex;
+      align-items:center; justify-content:center; font-size:3.5rem;
+    }
+    .ativ-thumb.t1 { background:linear-gradient(135deg,#EDE9FE,#C4B5FD); }
+    .ativ-thumb.t2 { background:linear-gradient(135deg,#FDF2F8,#FBCFE8); }
+    .ativ-thumb.t3 { background:linear-gradient(135deg,#F3E8FF,#DDD6FE); }
+    .ativ-thumb.t4 { background:linear-gradient(135deg,#FFF1F2,#FECDD3); }
+    .ativ-thumb.t5 { background:linear-gradient(135deg,#FAF5FF,#E9D5FF); }
+    .ativ-thumb.t6 { background:linear-gradient(135deg,#FDF4FF,#F0ABFC); }
+
+    .ativ-body { padding:20px; }
+
+    .ativ-tag {
+      display:inline-block; font-size:0.74rem; font-weight:700;
+      padding:3px 12px; border-radius:50px; margin-bottom:10px;
+    }
+    .tag-inf  { background:#EDE9FE; color:#6D28D9; }
+    .tag-fund { background:#FDF2F8; color:#9D174D; }
+    .tag-all  { background:#F3E8FF; color:#7E22CE; }
+
+    .ativ-body h4 { font-family:'Baloo 2',cursive; font-size:1.02rem; font-weight:700; color:var(--dark); margin-bottom:6px; }
+    .ativ-body p  { color:#777; font-size:0.87rem; line-height:1.6; margin-bottom:16px; }
+
+    .ativ-footer { display:flex; justify-content:space-between; align-items:center; }
+    .ativ-price  { font-family:'Baloo 2',cursive; font-size:1.2rem; font-weight:800; color:var(--dark); }
+    .ativ-price span { font-size:0.78rem; font-weight:400; color:#aaa; font-family:'Nunito',sans-serif; }
+
+    .btn-comprar {
+      background:linear-gradient(135deg,var(--lilac-dark),var(--pink-dark));
+      color:#fff; border:none; padding:9px 20px; border-radius:50px;
+      font-family:'Nunito',sans-serif; font-weight:700; font-size:0.87rem;
+      cursor:pointer; transition:transform 0.2s, box-shadow 0.2s;
+      box-shadow:0 4px 14px rgba(147,51,234,0.3);
+    }
+    .btn-comprar:hover { transform:scale(1.05); box-shadow:0 8px 20px rgba(147,51,234,0.4); }
+
+    /* COMO FUNCIONA */
+    .como-bg { background:linear-gradient(135deg,var(--dark),#5B1A8A); }
+    .como-bg .section-title { color:#fff; }
+    .como-bg .section-sub   { color:rgba(255,255,255,0.55); }
+
+    .steps { display:flex; justify-content:center; gap:28px; flex-wrap:wrap; max-width:900px; margin:0 auto; }
+    .step  { text-align:center; flex:1; min-width:170px; max-width:210px; }
+    .step-num {
+      width:62px; height:62px; border-radius:50%;
+      background:linear-gradient(135deg,var(--pink),var(--lilac));
+      color:#fff; font-family:'Baloo 2',cursive;
+      font-size:1.6rem; font-weight:800;
+      display:flex; align-items:center; justify-content:center;
+      margin:0 auto 16px;
+      box-shadow:0 6px 18px rgba(244,114,182,0.4);
+    }
+    .step h4 { font-family:'Baloo 2',cursive; font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:8px; }
+    .step p  { color:rgba(255,255,255,0.6); font-size:0.87rem; line-height:1.6; }
+
+    /* DEPOIMENTOS */
+    .dep-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:22px; max-width:980px; margin:0 auto;
+    }
+    .dep-card { background:var(--lavender); border-radius:var(--card-radius); padding:28px; position:relative; }
+    .dep-card::before {
+      content:'"'; font-family:'Baloo 2',cursive; font-size:5rem;
+      color:var(--lilac); position:absolute; top:5px; left:20px; line-height:1; opacity:0.45;
+    }
+    .dep-stars { color:var(--pink-dark); font-size:1rem; margin-bottom:14px; }
+    .dep-card p { color:#555; font-size:0.9rem; line-height:1.7; margin-bottom:20px; font-style:italic; }
+    .dep-author { display:flex; align-items:center; gap:12px; }
+    .dep-avatar { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
+    .dep-avatar.a1 { background:#DDD6FE; }
+    .dep-avatar.a2 { background:#FBCFE8; }
+    .dep-avatar.a3 { background:#F0ABFC; }
+    .dep-name { font-weight:700; font-size:0.9rem; color:var(--dark); }
+    .dep-role { font-size:0.78rem; color:#999; }
+
+    /* PREÇOS */
+    .planos-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:24px; max-width:900px; margin:0 auto;
+    }
+    .plano-card {
+      background:#fff; border-radius:var(--card-radius); padding:36px 28px;
+      text-align:center; box-shadow:0 4px 20px rgba(100,0,180,0.08);
+      position:relative; transition:transform 0.25s;
+    }
+    .plano-card:hover { transform:translateY(-5px); }
+    .plano-card.destaque { background:linear-gradient(135deg,var(--dark),#7C3AED); transform:scale(1.03); }
+    .plano-card.destaque:hover { transform:scale(1.03) translateY(-5px); }
+
+    .plano-badge {
+      position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+      background:linear-gradient(135deg,var(--pink),var(--rose));
+      color:#fff; font-size:0.78rem; font-weight:800;
+      padding:5px 18px; border-radius:50px;
+      text-transform:uppercase; letter-spacing:1px; white-space:nowrap;
+    }
+    .plano-nome { font-family:'Baloo 2',cursive; font-size:1.25rem; font-weight:700; margin-bottom:8px; color:var(--dark); }
+    .plano-card.destaque .plano-nome { color:var(--pink); }
+
+    .plano-valor { font-family:'Baloo 2',cursive; font-size:2.6rem; font-weight:800; margin:16px 0; color:var(--dark); }
+    .plano-card.destaque .plano-valor { color:#fff; }
+    .plano-valor sup { font-size:1.1rem; vertical-align:super; }
+    .plano-valor sub { font-size:0.85rem; font-family:'Nunito',sans-serif; font-weight:400; color:#aaa; }
+    .plano-card.destaque .plano-valor sub { color:rgba(255,255,255,0.5); }
+
+    .plano-lista { list-style:none; margin:20px 0 28px; text-align:left; }
+    .plano-lista li { padding:7px 0; font-size:0.88rem; display:flex; align-items:center; gap:8px; color:#666; border-bottom:1px solid #f0e0f8; }
+    .plano-card.destaque .plano-lista li { color:rgba(255,255,255,0.8); border-bottom-color:rgba(255,255,255,0.1); }
+    .plano-lista li::before { content:'✓'; color:var(--pink); font-weight:700; }
+
+    /* CTA */
+    .cta-final { background:linear-gradient(135deg,var(--pink-dark),var(--lilac-dark)); text-align:center; padding:90px 40px; }
+    .cta-final h2 { font-family:'Baloo 2',cursive; font-size:clamp(1.8rem,4vw,3rem); font-weight:800; color:#fff; margin-bottom:16px; }
+    .cta-final p { color:rgba(255,255,255,0.85); font-size:1.05rem; max-width:500px; margin:0 auto 36px; line-height:1.7; }
+
+    /* FOOTER */
+    footer { background:var(--dark); padding:40px; text-align:center; color:rgba(255,255,255,0.4); font-size:0.87rem; }
+    footer .footer-logo { font-family:'Baloo 2',cursive; font-size:1.5rem; font-weight:800; color:var(--pink); margin-bottom:12px; }
+    footer a { color:rgba(255,255,255,0.45); text-decoration:none; margin:0 12px; }
+    footer a:hover { color:var(--pink); }
+
+    /* MODAL */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(50,0,80,0.6); z-index:999; align-items:center; justify-content:center; }
+    .modal-overlay.open { display:flex; }
+    .modal { background:#fff; border-radius:26px; padding:42px; max-width:420px; width:90%; text-align:center; animation:popIn 0.3s ease; }
+    @keyframes popIn { from{transform:scale(0.8);opacity:0;} to{transform:scale(1);opacity:1;} }
+    .modal-emoji { font-size:3.5rem; margin-bottom:16px; }
+    .modal h3 { font-family:'Baloo 2',cursive; font-size:1.5rem; font-weight:800; color:var(--dark); margin-bottom:10px; }
+    .modal p  { color:#777; font-size:0.95rem; margin-bottom:24px; line-height:1.6; }
+    .modal-btns { display:flex; gap:12px; justify-content:center; }
+    .btn-fechar { background:#f0e8f8; color:#888; border:none; padding:12px 24px; border-radius:50px; font-family:'Nunito',sans-serif; font-weight:700; cursor:pointer; transition:background 0.2s; }
+    .btn-fechar:hover { background:#e0d0f0; }
+
+    @media(max-width:640px){
+      nav ul { display:none; }
+      .sec, .about { padding:60px 20px; }
+      .hero { padding:70px 20px 50px; }
+      .hero-stats { gap:28px; }
+      .about-inner { flex-direction:column; align-items:center; text-align:center; }
+      .about-photo { width:220px; height:260px; border-radius:30px; }
+      .about-chips { justify-content:center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🌸 Turma do <span>Saber</span></div>
+  <ul>
+    <li><a href="#sobre">Sobre mim</a></li>
+    <li><a href="#atividades">Atividades</a></li>
+    <li><a href="#como-funciona">Como Funciona</a></li>
+    <li><a href="#precos">Planos</a></li>
+    <li><a href="#precos" class="nav-btn">Comprar 💜</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">🎀 Material pedagógico para todos os anos</div>
+  <h1>Atividades que <em>encantam</em><br>e fazem aprender de verdade</h1>
+  <p>Materiais pedagógicos criativos e prontos para usar, organizados por tema e nível. Facilitamos a vida do professor e potencializamos o aprendizado das crianças.</p>
+  <div class="hero-btns">
+    <a href="#atividades" class="btn-primary">Ver Atividades 🎨</a>
+    <a href="#sobre" class="btn-secondary">Conheça a Dri</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-number">+500</div><div class="stat-label">Atividades disponíveis</div></div>
+    <div class="stat"><div class="stat-number">+1.200</div><div class="stat-label">Professores satisfeitos</div></div>
+    <div class="stat"><div class="stat-number">100%</div><div class="stat-label">Digital e pronto pra imprimir</div></div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="about-inner">
+    <div class="about-photo-wrap">
+      <img src="dri_foto.jpeg" alt="Professora Dri" class="about-photo"/>
+      <div class="about-badge-float">👩‍🏫 Instrutora & Educadora</div>
+    </div>
+    <div class="about-text">
+      <h2>Oi, eu sou a <span>Dri!</span></h2>
+      <div class="about-subtitle">Educadora apaixonada por transformar o aprendizado 💜</div>
+      <p>Sou educadora e instrutora com anos de experiência em sala de aula, sempre buscando maneiras criativas de engajar as crianças e tornar o aprendizado mais significativo e divertido.</p>
+      <p>Criei a <strong>Turma do Saber</strong> para compartilhar materiais pedagógicos de qualidade com outros professores, economizando tempo de planejamento e garantindo atividades que realmente funcionam na prática.</p>
+      <p>Cada atividade é pensada com carinho, testada em sala de aula e alinhada com a BNCC. Aqui você encontra material para todos os anos do ensino fundamental!</p>
+      <div class="about-chips">
+        <span class="chip">📚 BNCC Alinhado</span>
+        <span class="chip">✏️ Pronto pra imprimir</span>
+        <span class="chip">🎯 Testado em sala</span>
+        <span class="chip">💜 Feito com amor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:#fff;" id="categorias">
+  <h2 class="section-title">Explore as Categorias</h2>
+  <p class="section-sub">Material organizado por disciplina para você encontrar exatamente o que precisa</p>
+  <div class="cats-grid">
+    <div class="cat-card c1"><span class="cat-badge">120 atividades</span><div class="cat-emoji">📖</div><h3>Leitura e Escrita</h3><p>Alfabetização, sílabas, textos e produção escrita</p></div>
+    <div class="cat-card c2"><span class="cat-badge">98 atividades</span><div class="cat-emoji">🔢</div><h3>Matemática</h3><p>Números, operações, geometria e medidas</p></div>
+    <div class="cat-card c3"><span class="cat-badge">75 atividades</span><div class="cat-emoji">🌿</div><h3>Ciências</h3><p>Natureza, corpo humano e meio ambiente</p></div>
+    <div class="cat-card c4"><span class="cat-badge">60 atividades</span><div class="cat-emoji">🎨</div><h3>Artes e Criatividade</h3><p>Colorir, recortar, colar e criar</p></div>
+    <div class="cat-card c5"><span class="cat-badge">84 atividades</span><div class="cat-emoji">🗺️</div><h3>Geografia e História</h3><p>Família, escola, comunidade e lugares</p></div>
+    <div class="cat-card c6"><span class="cat-badge">65 atividades</span><div class="cat-emoji">🧩</div><h3>Jogos Pedagógicos</h3><p>Caça-palavras, cruzadinhas e muito mais</p></div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--soft-pink);" id="atividades">
+  <h2 class="section-title">Atividades em Destaque</h2>
+  <p class="section-sub">Separados os mais baixados pelos professores esta semana 💜</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="filtrar('todos',this)">Todos</button>
+    <button class="tab-btn" onclick="filtrar('inf',this)">Educação Infantil</button>
+    <button class="tab-btn" onclick="filtrar('fund1',this)">1º ao 3º Ano</button>
+    <button class="tab-btn" onclick="filtrar('fund2',this)">4º ao 5º Ano</button>
+    <button class="tab-btn" onclick="filtrar('all',this)">Todos os Anos</button>
+  </div>
+  <div class="atividades-grid">
+    <div class="ativ-card show" data-ano="inf">
+      <div class="ativ-thumb t1">📝</div>
+      <div class="ativ-body">
+        <span class="ativ-tag tag-inf">Ed. Infantil</span>
+        <h4>Traçado e Coordenação Motora</h4>
+        <p>12 fichas de traçado progressivo com ilustrações encantadoras para desenvolver a escrita.</p>
+        <div class="ativ-footer">
+          <div class="ativ-price">R$ 7,90 <span>/PDF</span></div>
+          <button class="btn-comprar" onclick="abrirModal('Traçado e Coordenação Motora','R$ 7,90')">Comprar</button>
+        </div>
+      </div>
+    </div>
+    <div class="ativ-card show" data-ano="fund1">
+      <div class="ativ-thumb t2">➕</div>
+      <div class="ativ-body">
+        <span class="ativ-tag tag-fund">1º ao 3º Ano</span>
+        <h4>Adição e Subtração com Reagrupamento</h4>
+        <p>8 folhas de exercícios com situações-problema do cotidiano das crianças.</p>
+        <div class="ativ-footer">
+          <div class="ativ-price">R$ 9,90 <span>/PDF</span></div>
+          <button class="btn-comprar" onclick="abrirModal('Adição e Subtração','R$ 9,90')">Comprar</button>
+        </div>
+      </div>
+    </div>
+    <div class="ativ-card show" data-ano="all">
+      <div class="ativ-thumb t3">🌎</div>
+      <div class="ativ-body">
+        <span class="ativ-tag tag-all">Todos os Anos</span>
+        <h4>Datas Comemorativas — Pacote Anual</h4>
+        <p>Atividades temáticas para todas as datas do calendário escolar, do carnaval ao natal.</p>
+        <div class="ativ-footer">
+          <div class="ativ-price">R$ 29,90 <span>/PDF</span></div>
+          <button class="btn-comprar" onclick="abrirModal('Pacote Datas Comemorativas','R$ 29,90')">Comprar</button>
+        </div>
+      </div>
+    </div>
+    <div class="ativ-card show" data-ano="fund1">
+      <div class="ativ-thumb t4">🔡</div>
+      <div class="ativ-body">
+        <span class="ativ-tag tag-fund">1º ao 3º Ano</span>
+        <h4>Formação de Sílabas — Todas as Famílias</h4>
+        <p>Fichas individuais com traçado pontilhado, ilustração e espaço para treino de cada família silábica.</p>
+        <div class="ativ-footer">
+          <div class="ativ-price">R$ 14,90 <span>/PDF</span></div>
+          <button class="btn-comprar" onclick="abrirModal('Formação de Sílabas','R$ 14,90')">Comprar</button>
+        </div>
+      </div>
+    </div>
+    <div class="ativ-card show" data-ano="fund2">
+      <div class="ativ-thumb t5">🌱</div>
+      <div class="ativ-body">
+        <span class="ativ-tag tag-fund">4º ao 5º Ano</span>
+        <h4>Frações e Números Decimais</h4>
+        <p>Atividades práticas com representações visuais, situações-problema e jogos de fixação.</p>
+        <div class="ativ-footer">
+          <div class="ativ-price">R$ 11,90 <span>/PDF</span></div>
+          <button class="btn-comprar" onclick="abrirModal('Frações e Números Decimais','R$ 11,90')">Comprar</button>
+        </div>
+      </div>
+    </div>
+    <div class="ativ-card show" data-ano="all">
+      <div class="ativ-thumb t6">🧩</div>
+      <div class="ativ-body">
+        <span class="ativ-tag tag-all">Todos os Anos</span>
+        <h4>Mega Pacote — Caça-Palavras Temáticos</h4>
+        <p>20 caça-palavras com temas variados: animais, frutas, profissões, datas comemorativas.</p>
+        <div class="ativ-footer">
+          <div class="ativ-price">R$ 19,90 <span>/PDF</span></div>
+          <button class="btn-comprar" onclick="abrirModal('Mega Pacote Caça-Palavras','R$ 19,90')">Comprar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec como-bg" id="como-funciona">
+  <h2 class="section-title">Como Funciona?</h2>
+  <p class="section-sub">Simples, rápido e sem complicação para o professor</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><h4>Escolha a atividade</h4><p>Navegue pelo catálogo e filtre por ano, disciplina ou tema desejado.</p></div>
+    <div class="step"><div class="step-num">2</div><h4>Realize o pagamento</h4><p>Pagamento seguro via Pix, cartão de crédito ou boleto.</p></div>
+    <div class="step"><div class="step-num">3</div><h4>Baixe o PDF</h4><p>Download imediato após a confirmação. Arquivo pronto para imprimir!</p></div>
+    <div class="step"><div class="step-num">4</div><h4>Use em sala de aula</h4><p>Imprima quantas cópias precisar. Uso liberado para toda a turma.</p></div>
+  </div>
+</section>
+
+<section class="sec" style="background:#fff;" id="depoimentos">
+  <h2 class="section-title">O que dizem as professoras</h2>
+  <p class="section-sub">Mais de 1.200 professores já usam as atividades da Dri 💜</p>
+  <div class="dep-grid">
+    <div class="dep-card">
+      <div class="dep-stars">★★★★★</div>
+      <p>As atividades são lindas e as crianças adoram! Já baixei vários pacotes e todos chegam muito bem organizados e prontos pra usar.</p>
+      <div class="dep-author"><div class="dep-avatar a1">👩‍🏫</div><div><div class="dep-name">Professora Ana Paula</div><div class="dep-role">1º Ano — Escola Municipal, SP</div></div></div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-stars">★★★★★</div>
+      <p>Economizo tanto tempo de planejamento! As atividades são excelentes, bem alinhadas com a BNCC e muito criativas.</p>
+      <div class="dep-author"><div class="dep-avatar a2">👩‍🏫</div><div><div class="dep-name">Professora Carla Menezes</div><div class="dep-role">3º Ano — Escola Estadual, MG</div></div></div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-stars">★★★★★</div>
+      <p>Ótimo custo-benefício! Os materiais são criativos, coloridos e as crianças se engajam muito mais com essas atividades diferenciadas.</p>
+      <div class="dep-author"><div class="dep-avatar a3">👩‍🏫</div><div><div class="dep-name">Professora Juliana Costa</div><div class="dep-role">4º Ano — Escola Particular, RJ</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--soft-pink);" id="precos">
+  <h2 class="section-title">Escolha seu Plano</h2>
+  <p class="section-sub">Compre avulso ou assine e tenha acesso a tudo por um preço fixo mensal</p>
+  <div class="planos-grid">
+    <div class="plano-card">
+      <div class="plano-nome">Avulso</div>
+      <div class="plano-valor">A partir de <sup>R$</sup>7<sup>,90</sup></div>
+      <ul class="plano-lista">
+        <li>Compra por atividade</li>
+        <li>Download imediato em PDF</li>
+        <li>Uso ilimitado na sua turma</li>
+        <li>Sem mensalidade</li>
+      </ul>
+      <button class="btn-primary" style="width:100%" onclick="abrirModal('Plano Avulso','a partir de R$ 7,90')">Comprar Avulso</button>
+    </div>
+    <div class="plano-card destaque">
+      <div class="plano-badge">⭐ Mais Popular</div>
+      <div class="plano-nome">Assinatura Mensal</div>
+      <div class="plano-valor"><sup>R$</sup>29<sup>,90 <sub>/mês</sub></sup></div>
+      <ul class="plano-lista">
+        <li>Acesso a TODAS as atividades</li>
+        <li>+500 arquivos disponíveis</li>
+        <li>Novidades toda semana</li>
+        <li>Suporte via WhatsApp</li>
+        <li>Cancele quando quiser</li>
+      </ul>
+      <button class="btn-primary" style="width:100%" onclick="abrirModal('Assinatura Mensal','R$ 29,90/mês')">Assinar Agora</button>
+    </div>
+    <div class="plano-card">
+      <div class="plano-nome">Assinatura Anual</div>
+      <div class="plano-valor"><sup>R$</sup>199<sup> <sub>/ano</sub></sup></div>
+      <ul class="plano-lista">
+        <li>Tudo do plano mensal</li>
+        <li>Economia de R$ 160/ano</li>
+        <li>Acesso antecipado a novidades</li>
+        <li>Certificado de participação</li>
+      </ul>
+      <button class="btn-primary" style="width:100%" onclick="abrirModal('Assinatura Anual','R$ 199/ano')">Assinar Anual</button>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <h2>Pronta para transformar sua sala de aula? 🚀</h2>
+  <p>Junte-se a mais de 1.200 professoras que já economizam tempo e encantam seus alunos com as atividades da Dri.</p>
+  <a href="#precos" class="btn-primary" style="font-size:1.1rem;padding:16px 42px;background:#fff;color:var(--pink-dark);">Começar Agora 🌸</a>
+</section>
+
+<footer>
+  <div class="footer-logo">🌸 Turma do Saber</div>
+  <p style="margin-bottom:16px;">
+    <a href="#">Início</a><a href="#">Atividades</a><a href="#">Planos</a><a href="#">Contato</a><a href="#">Política de Privacidade</a>
+  </p>
+  <p>© 2026 Turma do Saber — Professora Dri. Todos os direitos reservados.</p>
+  <p style="margin-top:8px;">Feito com 💜 para educadores brasileiros</p>
+</footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-emoji">🛒</div>
+    <h3 id="modal-titulo"></h3>
+    <p>Em breve você poderá finalizar sua compra aqui! Por enquanto, entre em contato via WhatsApp para adquirir este material. 💜</p>
+    <div class="modal-btns">
+      <button class="btn-fechar" onclick="fecharModal()">Fechar</button>
+      <button class="btn-primary" onclick="whatsapp()">📱 WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function filtrar(ano, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.ativ-card').forEach(card => {
+      (ano === 'todos' || card.dataset.ano === ano)
+        ? card.classList.add('show')
+        : card.classList.remove('show');
+    });
+  }
+  function abrirModal(titulo, preco) {
+    document.getElementById('modal-titulo').textContent = titulo + ' — ' + preco;
+    document.getElementById('modal').classList.add('open');
+  }
+  function fecharModal() { document.getElementById('modal').classList.remove('open'); }
+  function whatsapp() {
+    const titulo = document.getElementById('modal-titulo').textContent;
+    window.open('https://wa.me/5561999999999?text=' + encodeURIComponent('Olá Dri! Tenho interesse em: ' + titulo), '_blank');
+  }
+  document.getElementById('modal').addEventListener('click', function(e) { if(e.target===this) fecharModal(); });
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'}); });
+  });
+</script>
+</body>
+</html>
